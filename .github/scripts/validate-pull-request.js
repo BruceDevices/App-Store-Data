@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 // Rate limiting for GitHub API calls
 const API_DELAY = 1000; // 1 second between API calls
@@ -127,9 +127,10 @@ async function getRepositoryFiles(owner, repo, commit) {
 }
 
 // Function to execute git commands safely
-function gitCommand(command) {
+function gitCommand(args) {
     try {
-        return execSync(command, { encoding: 'utf8', stdio: 'pipe' }).trim();
+        // execFileSync: no shell, so PR-controlled filenames cannot inject commands
+        return execFileSync('git', args, { encoding: 'utf8', stdio: 'pipe' }).trim();
     } catch (error) {
         return null;
     }
@@ -477,10 +478,10 @@ async function validateMetadata(filePath, dir, prAuthor, logoValidationFailed = 
         console.log(`    - 🔍 Checking version history...`);
         // Try to get the previous version from base branch
         const baseBranch = process.env.GITHUB_BASE_REF || 'main';
-        const previousContent = gitCommand(`git show origin/${baseBranch}:"${filePath}"`) || 
-                               gitCommand(`git show ${baseBranch}:"${filePath}"`) ||
-                               gitCommand(`git show origin/main:"${filePath}"`) || 
-                               gitCommand(`git show main:"${filePath}"`);
+        const previousContent = gitCommand(['show', `origin/${baseBranch}:${filePath}`]) || 
+                               gitCommand(['show', `${baseBranch}:${filePath}`]) ||
+                               gitCommand(['show', `origin/main:${filePath}`]) || 
+                               gitCommand(['show', `main:${filePath}`]);
         console.log(`      - 🔍 Current version: ${metadata.version}`);
         
         if (previousContent) {
@@ -857,9 +858,9 @@ async function main() {
     // Get actual changed files from git
     // For pull_request_target, we need to compare against the base branch
     const baseBranch = process.env.GITHUB_BASE_REF || 'main';
-    const changedFiles = gitCommand(`git diff --name-only origin/${baseBranch}...HEAD`) || 
-                        gitCommand(`git diff --name-only ${baseBranch}...HEAD`) ||
-                        gitCommand('git diff --name-only HEAD~1 HEAD');
+    const changedFiles = gitCommand(['diff', '--name-only', `origin/${baseBranch}...HEAD`]) || 
+                        gitCommand(['diff', '--name-only', `${baseBranch}...HEAD`]) ||
+                        gitCommand(['diff', '--name-only', 'HEAD~1', 'HEAD']);
     
     if (!changedFiles) {
         console.log('No changed files detected');
