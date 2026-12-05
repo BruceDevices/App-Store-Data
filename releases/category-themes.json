@@ -1,7 +1,31 @@
 {
   "category": "Themes",
-  "count": 33,
+  "count": 55,
   "apps": [
+    {
+      "name": "Apex Legends",
+      "description": "A Apex Legends fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring Outlands arenas and broadcast stations.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Apex Legends - Cardputer ADV",
+      "n": "Apex Legends",
+      "d": "A Apex Legends fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring Outlands arenas and broadcast stations.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Apex Legends - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Apex Legends",
+      "description": "A Apex Legends fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring Outlands arenas and broadcast stations.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Apex Legends - T-Embed CC1101 Plus",
+      "n": "Apex Legends",
+      "d": "A Apex Legends fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring Outlands arenas and broadcast stations.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Apex Legends - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
     {
       "name": "Bebra First Creation",
       "description": "Anime theme. First place on first Bruce Theme contest! By BBebbra3312",
@@ -131,6 +155,30 @@
       "sss": "480x222"
     },
     {
+      "name": "Call of Duty",
+      "description": "A Call of Duty fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring field radios and rugged command posts.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Call of Duty - Cardputer ADV",
+      "n": "Call of Duty",
+      "d": "A Call of Duty fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring field radios and rugged command posts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Call of Duty - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Call of Duty",
+      "description": "A Call of Duty fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring field radios and rugged command posts.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Call of Duty - T-Embed CC1101 Plus",
+      "n": "Call of Duty",
+      "d": "A Call of Duty fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring field radios and rugged command posts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Call of Duty - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
+    {
       "name": "Cyber Hacker",
       "description": "Cool matrix theme",
       "version": "1.0.2",
@@ -215,6 +263,30 @@
       "sss": "320x170"
     },
     {
+      "name": "Dune 3",
+      "description": "A Dune 3 fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring desert outposts and wind-carved dunes.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Dune 3 - Cardputer ADV",
+      "n": "Dune 3",
+      "d": "A Dune 3 fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring desert outposts and wind-carved dunes.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Dune 3 - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Dune 3",
+      "description": "A Dune 3 fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring desert outposts and wind-carved dunes.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Dune 3 - T-Embed CC1101 Plus",
+      "n": "Dune 3",
+      "d": "A Dune 3 fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring desert outposts and wind-carved dunes.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Dune 3 - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
+    {
       "name": "Fallout Pip-Boy",
       "description": "Fallout Pip-Boy terminal theme — rusty green CRT bezel with a scrolling menu.",
       "version": "1.0.0",
@@ -263,6 +335,54 @@
       "sss": "320x170"
     },
     {
+      "name": "Fortnite",
+      "description": "A Fortnite fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring colorful island landmarks and playful gear.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Fortnite - Cardputer ADV",
+      "n": "Fortnite",
+      "d": "A Fortnite fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring colorful island landmarks and playful gear.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Fortnite - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Fortnite",
+      "description": "A Fortnite fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring colorful island landmarks and playful gear.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Fortnite - T-Embed CC1101 Plus",
+      "n": "Fortnite",
+      "d": "A Fortnite fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring colorful island landmarks and playful gear.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Fortnite - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
+    {
+      "name": "Free Fire",
+      "description": "A Free Fire fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring tropical ports and bright coastal scenes.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Free Fire - Cardputer ADV",
+      "n": "Free Fire",
+      "d": "A Free Fire fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring tropical ports and bright coastal scenes.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Free Fire - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Free Fire",
+      "description": "A Free Fire fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring tropical ports and bright coastal scenes.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Free Fire - T-Embed CC1101 Plus",
+      "n": "Free Fire",
+      "d": "A Free Fire fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring tropical ports and bright coastal scenes.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Free Fire - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
+    {
       "name": "GhostStrats",
       "description": "Awesome Cyberpunk theme. Also used Steganography and Cryptography to hide some messages within the png file names for added fun! Second place on first Bruce Theme contest! By GhostStrats",
       "version": "1.0.0",
@@ -284,6 +404,54 @@
       "d": "Minimal 4x4 grid of Material icons; the current menu is inverted in a filled circle.",
       "v": "1.0.0",
       "s": "koua29/bruce-grille-theme/Grille",
+      "sss": "320x170"
+    },
+    {
+      "name": "GTA 6",
+      "description": "A GTA 6 fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring sunset streets and neon-lit waterfronts.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/GTA 6 - Cardputer ADV",
+      "n": "GTA 6",
+      "d": "A GTA 6 fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring sunset streets and neon-lit waterfronts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/GTA 6 - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "GTA 6",
+      "description": "A GTA 6 fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring sunset streets and neon-lit waterfronts.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/GTA 6 - T-Embed CC1101 Plus",
+      "n": "GTA 6",
+      "d": "A GTA 6 fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring sunset streets and neon-lit waterfronts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/GTA 6 - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
+    {
+      "name": "Halo",
+      "description": "A Halo fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring ringworld vistas and Forerunner installations.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Halo - Cardputer ADV",
+      "n": "Halo",
+      "d": "A Halo fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring ringworld vistas and Forerunner installations.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Halo - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Halo",
+      "description": "A Halo fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring ringworld vistas and Forerunner installations.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Halo - T-Embed CC1101 Plus",
+      "n": "Halo",
+      "d": "A Halo fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring ringworld vistas and Forerunner installations.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Halo - T-Embed CC1101 Plus",
       "sss": "320x170"
     },
     {
@@ -347,6 +515,30 @@
       "sss": "240x135"
     },
     {
+      "name": "Mortal Kombat",
+      "description": "A Mortal Kombat fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring dragon temples and firelit courtyards.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Mortal Kombat - Cardputer ADV",
+      "n": "Mortal Kombat",
+      "d": "A Mortal Kombat fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring dragon temples and firelit courtyards.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Mortal Kombat - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Mortal Kombat",
+      "description": "A Mortal Kombat fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring dragon temples and firelit courtyards.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Mortal Kombat - T-Embed CC1101 Plus",
+      "n": "Mortal Kombat",
+      "d": "A Mortal Kombat fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring dragon temples and firelit courtyards.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Mortal Kombat - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
+    {
       "name": "Peve",
       "description": "Awesome theme from Peve!",
       "version": "1.0.0",
@@ -356,6 +548,30 @@
       "d": "Awesome theme from Peve!",
       "v": "1.0.0",
       "s": "BruceDevices/App-Store-Apps/Peve 320x170",
+      "sss": "320x170"
+    },
+    {
+      "name": "PUBG",
+      "description": "A PUBG fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring Erangel fields and island outposts.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/PUBG - Cardputer ADV",
+      "n": "PUBG",
+      "d": "A PUBG fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring Erangel fields and island outposts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/PUBG - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "PUBG",
+      "description": "A PUBG fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring Erangel fields and island outposts.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/PUBG - T-Embed CC1101 Plus",
+      "n": "PUBG",
+      "d": "A PUBG fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring Erangel fields and island outposts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/PUBG - T-Embed CC1101 Plus",
       "sss": "320x170"
     },
     {
@@ -392,6 +608,54 @@
       "d": "Spider-Man theme — big current picto beside its name in the classic comic font.",
       "v": "1.0.0",
       "s": "koua29/bruce-spiderman-theme/Spider-Man",
+      "sss": "320x170"
+    },
+    {
+      "name": "Star Wars",
+      "description": "A Star Wars fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring frontier outposts, droids, and star charts.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/Star Wars - Cardputer ADV",
+      "n": "Star Wars",
+      "d": "A Star Wars fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring frontier outposts, droids, and star charts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Star Wars - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "Star Wars",
+      "description": "A Star Wars fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring frontier outposts, droids, and star charts.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/Star Wars - T-Embed CC1101 Plus",
+      "n": "Star Wars",
+      "d": "A Star Wars fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring frontier outposts, droids, and star charts.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/Star Wars - T-Embed CC1101 Plus",
+      "sss": "320x170"
+    },
+    {
+      "name": "The Legend of Zelda",
+      "description": "A The Legend of Zelda fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring ancient shrines and Hyrule landscapes.",
+      "version": "1.0.0",
+      "supported-screen-size": "240x135",
+      "slug": "TabGrinder/bruce-firmware-themes/The Legend of Zelda - Cardputer ADV",
+      "n": "The Legend of Zelda",
+      "d": "A The Legend of Zelda fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring ancient shrines and Hyrule landscapes.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/The Legend of Zelda - Cardputer ADV",
+      "sss": "240x135"
+    },
+    {
+      "name": "The Legend of Zelda",
+      "description": "A The Legend of Zelda fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring ancient shrines and Hyrule landscapes.",
+      "version": "1.0.0",
+      "supported-screen-size": "320x170",
+      "slug": "TabGrinder/bruce-firmware-themes/The Legend of Zelda - T-Embed CC1101 Plus",
+      "n": "The Legend of Zelda",
+      "d": "A The Legend of Zelda fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring ancient shrines and Hyrule landscapes.",
+      "v": "1.0.0",
+      "s": "TabGrinder/bruce-firmware-themes/The Legend of Zelda - T-Embed CC1101 Plus",
       "sss": "320x170"
     },
     {
