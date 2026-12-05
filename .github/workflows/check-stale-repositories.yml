@@ -1,0 +1,69 @@
+name: Check Stale Repositories
+
+# Finds GitHub repositories referenced in metadata.json files that were removed,
+# moved, archived, disabled, have a missing commit, or have gone inactive.
+# Scheduled runs keep one tracking issue up to date and open one PR per metadata
+# file whose repository was removed or moved. Manual runs default to a dry run.
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: report only, do not create/update/close the tracking issue'
+        required: false
+        default: true
+        type: boolean
+      create_prs:
+        description: 'Open one PR per metadata file for removed/moved repositories (with dry run: list only)'
+        required: false
+        default: true
+        type: boolean
+      max_prs:
+        description: 'Maximum PRs to open in one run'
+        required: false
+        default: '10'
+        type: string
+      stale_days:
+        description: 'Flag repositories with no push for this many days (0 = off)'
+        required: false
+        default: '365'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: check-stale-repositories
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+      with:
+        # Optional PAT (secret STALE_PR_TOKEN) makes the PRs trigger validation.
+        # PRs created with GITHUB_TOKEN do not trigger other workflows.
+        token: ${{ secrets.STALE_PR_TOKEN || secrets.GITHUB_TOKEN }}
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+
+    - name: Check repositories
+      env:
+        GITHUB_TOKEN: ${{ secrets.STALE_PR_TOKEN || secrets.GITHUB_TOKEN }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        # Scheduled runs have no inputs, so they are real (non-dry) runs.
+        DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        # Scheduled runs have no inputs: they open PRs.
+        CREATE_PRS: ${{ github.event_name != 'workflow_dispatch' || inputs.create_prs }}
+        MAX_PRS: ${{ inputs.max_prs || '10' }}
+        STALE_DAYS: ${{ inputs.stale_days || '365' }}
+      run: node .github/scripts/check-stale-repositories.mjs
