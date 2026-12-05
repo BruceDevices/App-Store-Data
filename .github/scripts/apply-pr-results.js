@@ -62,13 +62,18 @@ function loadResults() {
 
 // Find the PR from the trusted head SHA. workflow_run.pull_requests is empty for fork PRs.
 async function findPullRequest() {
-    const response = await api(`/repos/${repository}/commits/${headSha}/pulls`);
-    if (!response.ok) {
-        throw new Error(`Could not list PRs for ${headSha}: ${response.status}`);
+    // The commits/{sha}/pulls endpoint returns nothing for fork commits, so list open PRs instead.
+    const open = [];
+    for (let page = 1; page <= 10; page++) {
+        const response = await api(`/repos/${repository}/pulls?state=open&sort=updated&direction=desc&per_page=100&page=${page}`);
+        if (!response.ok) {
+            throw new Error(`Could not list open PRs: ${response.status}`);
+        }
+        const prs = await response.json();
+        open.push(...prs.filter(pr => pr.head && pr.head.sha === headSha));
+        if (prs.length < 100) break;
     }
-    const prs = await response.json();
-    const open = prs.filter(pr => pr.state === 'open' && pr.head && pr.head.sha === headSha);
-    // Same head SHA can be in several PRs (rare); pick base=main, newest first.
+    // Same head SHA can be in several PRs (rare); prefer base=main.
     const match = open.find(pr => pr.base && pr.base.ref === 'main') || open[0];
     return match ? match.number : null;
 }
