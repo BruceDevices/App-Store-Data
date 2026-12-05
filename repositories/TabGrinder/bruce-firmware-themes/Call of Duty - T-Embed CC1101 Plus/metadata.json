@@ -1,0 +1,30 @@
+{
+  "name": "Call of Duty - T-Embed CC1101 Plus",
+  "description": "A Call of Duty fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring field radios and rugged command posts.",
+  "category": "Themes",
+  "version": "1.0.0",
+  "commit": "7c53bd546660dae3e479dbf7bcd710730929061c",
+  "owner": "TabGrinder",
+  "repo": "bruce-firmware-themes",
+  "path": "/LILYGO T-Embed CC1101 Plus themes/Themes/07_call_of_duty/",
+  "files": [
+    "theme.json",
+    "menu/wifi.png",
+    "menu/ble.png",
+    "menu/rf.png",
+    "menu/nrf24.png",
+    "menu/lora.png",
+    "menu/fm.png",
+    "menu/ir.png",
+    "menu/ethernet.png",
+    "menu/gps.png",
+    "menu/rfid.png",
+    "menu/files.png",
+    "menu/interpreter.png",
+    "menu/clock.png",
+    "menu/others.png",
+    "menu/wire_tools.png",
+    "menu/config.png"
+  ],
+  "supported-screen-size": "320x170"
+}
