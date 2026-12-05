@@ -1,0 +1,30 @@
+{
+  "name": "The Legend of Zelda",
+  "description": "A The Legend of Zelda fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring ancient shrines and Hyrule landscapes.",
+  "category": "Themes",
+  "version": "1.0.0",
+  "commit": "7c53bd546660dae3e479dbf7bcd710730929061c",
+  "owner": "TabGrinder",
+  "repo": "bruce-firmware-themes",
+  "path": "/M5Stack Cardputer ADV themes/Themes/05_the_legend_of_zelda/",
+  "files": [
+    "theme.json",
+    "menu/wifi.jpg",
+    "menu/ble.jpg",
+    "menu/rf.jpg",
+    "menu/nrf.jpg",
+    "menu/lora.jpg",
+    "menu/fm.jpg",
+    "menu/ir.jpg",
+    "menu/ethernet.jpg",
+    "menu/gps.jpg",
+    "menu/rfid.jpg",
+    "menu/files.jpg",
+    "menu/interpreter.jpg",
+    "menu/clock.jpg",
+    "menu/others.jpg",
+    "menu/wire.jpg",
+    "menu/config.jpg"
+  ],
+  "supported-screen-size": "240x135"
+}
