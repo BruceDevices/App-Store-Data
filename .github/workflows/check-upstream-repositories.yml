@@ -65,5 +65,5 @@ jobs:
         # Scheduled runs have no inputs: they open PRs.
         CREATE_PRS: ${{ github.event_name != 'workflow_dispatch' || inputs.create_prs }}
         MAX_PRS: ${{ inputs.max_prs || '10' }}
-        STALE_DAYS: ${{ inputs.stale_days || '365' }}
+        STALE_DAYS: ${{ inputs.stale_days || '0' }}
       run: node .github/scripts/check-upstream-repositories.mjs

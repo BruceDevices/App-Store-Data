@@ -6,7 +6,7 @@
 //   GITHUB_TOKEN        API token (read access is enough for dry runs)
 //   GITHUB_REPOSITORY   owner/repo of this store (for the tracking issue)
 //   DRY_RUN             "true" = report only, never create/update/close issues
-//   STALE_DAYS          flag repos with no push for this many days (0 = off, default 365)
+//   STALE_DAYS          flag repos with no push for this many days (0 = off, default 0)
 //   CREATE_PRS          "true" = open one PR per metadata file for removed/moved repos
 //                       (with DRY_RUN=true it only prints what it would open)
 //   MAX_PRS             cap on PRs opened per run (default 10)
@@ -19,7 +19,7 @@ import { execFileSync } from 'child_process';
 const token = process.env.GITHUB_TOKEN;
 const storeRepo = process.env.GITHUB_REPOSITORY;
 const dryRun = process.env.DRY_RUN === 'true';
-const staleDays = Number.parseInt(process.env.STALE_DAYS ?? '365', 10) || 0;
+const staleDays = Number.parseInt(process.env.STALE_DAYS ?? '0', 10) || 0;
 const createPrs = process.env.CREATE_PRS === 'true';
 const maxPrs = Number.parseInt(process.env.MAX_PRS ?? '10', 10) || 10;
 const ISSUE_TITLE = 'Upstream repositories report';
