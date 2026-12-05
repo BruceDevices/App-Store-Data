@@ -1,0 +1,48 @@
+name: Apply Validation Results
+
+# Runs from the default branch with a write token after "Validate Pull Request".
+# Never checks out or executes PR code; the artifact is parsed as untrusted data.
+on:
+  workflow_run:
+    workflows: ["Validate Pull Request"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  actions: read
+
+jobs:
+  apply:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout default branch (trusted scripts)
+      uses: actions/checkout@v7
+
+    - name: Download results artifact
+      uses: actions/download-artifact@v8
+      with:
+        name: pr-validation-results
+        path: ${{ runner.temp }}/pr-results
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+
+    - name: Apply labels and comment
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        RESULTS_FILE: ${{ runner.temp }}/pr-results/results.json
+      run: |
+        if [ -f "$RUNNER_TEMP/pr-results/remove-run-validation" ]; then
+          export REMOVE_RUN_VALIDATION_LABEL=true
+        fi
+        node .github/scripts/apply-pr-results.js

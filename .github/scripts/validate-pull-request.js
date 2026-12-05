@@ -596,267 +596,10 @@ async function validateMetadata(filePath, dir, prAuthor, logoValidationFailed = 
     return { success: !hasErrors, metadataInfo }; // Return success status and metadata info
 }
 
-// Function to manage PR labels
-async function managePRLabels(hasMetadataIssues, hasMissingMetadata, hasInvalidMetadata, hasMissingLogo, validationSuccess, isExternalContribution) {
-    if (process.env.GITHUB_EVENT_NAME !== 'pull_request' && process.env.GITHUB_EVENT_NAME !== 'pull_request_target') {
-        return;
-    }
-
-    const token = process.env.GITHUB_TOKEN;
-    const repository = process.env.GITHUB_REPOSITORY;
-    const issueNumber = process.env.PR_NUMBER ||
-        (process.env.GITHUB_EVENT_PATH ?
-            JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).number :
-            null);
-
-    if (!token || !repository || !issueNumber) {
-        console.log('Missing required environment variables for label management');
-        return;
-    }
-
-    const [owner, repo] = repository.split('/');
-    const labelsToManage = ['missing metadata.json', 'invalid metadata.json', 'missing logo.png', 'review required', 'external contribution', 'validation passed', 'validation failed'];
-
-    try {
-        // Get current labels
-        const currentLabelsResponse = await githubApiCall(`https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/labels`);
-
-        let currentLabels = [];
-        if (currentLabelsResponse.ok) {
-            currentLabels = await currentLabelsResponse.json();
-        }
-
-        const currentLabelNames = currentLabels.map(label => label.name);
-
-        // Determine which labels should be present
-        const labelsToAdd = [];
-        const labelsToRemove = [];
-
-        if (hasMissingMetadata) {
-            if (!currentLabelNames.includes('missing metadata.json')) {
-                labelsToAdd.push('missing metadata.json');
-            }
-        } else {
-            if (currentLabelNames.includes('missing metadata.json')) {
-                labelsToRemove.push('missing metadata.json');
-            }
-        }
-
-        if (hasInvalidMetadata) {
-            if (!currentLabelNames.includes('invalid metadata.json')) {
-                labelsToAdd.push('invalid metadata.json');
-            }
-        } else {
-            if (currentLabelNames.includes('invalid metadata.json')) {
-                labelsToRemove.push('invalid metadata.json');
-            }
-        }
-
-        if (hasMissingLogo) {
-            if (!currentLabelNames.includes('missing logo.png')) {
-                labelsToAdd.push('missing logo.png');
-            }
-        } else {
-            if (currentLabelNames.includes('missing logo.png')) {
-                labelsToRemove.push('missing logo.png');
-            }
-        }
-
-        // Manage 'review required' label
-        if (validationSuccess) {
-            if (!currentLabelNames.includes('review required')) {
-                labelsToAdd.push('review required');
-            }
-        } else {
-            if (currentLabelNames.includes('review required')) {
-                labelsToRemove.push('review required');
-            }
-        }
-
-        // Manage 'external contribution' label
-        if (isExternalContribution) {
-            if (!currentLabelNames.includes('external contribution')) {
-                labelsToAdd.push('external contribution');
-            }
-        } else {
-            if (currentLabelNames.includes('external contribution')) {
-                labelsToRemove.push('external contribution');
-            }
-        }
-
-        // Manage 'validation passed' and 'validation failed' labels
-        if (validationSuccess) {
-            // Add 'validation passed' and remove 'validation failed'
-            if (!currentLabelNames.includes('validation passed')) {
-                labelsToAdd.push('validation passed');
-            }
-            if (currentLabelNames.includes('validation failed')) {
-                labelsToRemove.push('validation failed');
-            }
-        } else {
-            // Add 'validation failed' and remove 'validation passed'
-            if (!currentLabelNames.includes('validation failed')) {
-                labelsToAdd.push('validation failed');
-            }
-            if (currentLabelNames.includes('validation passed')) {
-                labelsToRemove.push('validation passed');
-            }
-        }
-
-        // Add labels
-        for (const labelName of labelsToAdd) {
-            await githubApiCall(`https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/labels`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    labels: [labelName]
-                })
-            });
-            console.log(`Added label: ${labelName}`);
-        }
-
-        // Remove labels
-        for (const labelName of labelsToRemove) {
-            await githubApiCall(`https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/labels/${encodeURIComponent(labelName)}`, {
-                method: 'DELETE'
-            });
-            console.log(`Removed label: ${labelName}`);
-        }
-
-    } catch (error) {
-        console.error('Error managing PR labels:', error);
-    }
-}
-
-// Function to post PR comment
-async function postPRComment(validationSuccess, individualAppDetails, summary, metadataInfo) {
-    console.log(`DEBUG: GITHUB_EVENT_NAME = "${process.env.GITHUB_EVENT_NAME}"`);
-    
-    if (process.env.GITHUB_EVENT_NAME !== 'pull_request' && process.env.GITHUB_EVENT_NAME !== 'pull_request_target') {
-        console.log('Not a pull request, skipping PR comment');
-        return;
-    }
-
-    const token = process.env.GITHUB_TOKEN;
-    const repository = process.env.GITHUB_REPOSITORY;
-    const issueNumber = process.env.PR_NUMBER ||
-        (process.env.GITHUB_EVENT_PATH ?
-            JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).number :
-            null);
-
-    console.log('Environment variables for PR comment:');
-    console.log(`  GITHUB_TOKEN: ${token ? 'present' : 'missing'}`);
-    console.log(`  GITHUB_REPOSITORY: ${repository}`);
-    console.log(`  PR_NUMBER: ${issueNumber}`);
-    console.log(`  GITHUB_EVENT_NAME: ${process.env.GITHUB_EVENT_NAME}`);
-
-    if (!token || !repository || !issueNumber) {
-        console.log('Missing required environment variables for PR comment');
-        return;
-    }
-
-    const [owner, repo] = repository.split('/');
-    console.log(`Attempting to post comment to ${owner}/${repo}#${issueNumber}`);
-
-    // Build individual app sections
-    let appDetailsSection = '';
-    for (const { metadataInfo: appMetadataInfo, validationOutput } of individualAppDetails) {
-        if (appMetadataInfo && appMetadataInfo.trim()) {
-            appDetailsSection += appMetadataInfo;
-            appDetailsSection += `<details>\n<summary>🔍 Validation Steps (click to expand)</summary>\n\n`;
-            appDetailsSection += validationOutput;
-            appDetailsSection += `\n</details>\n\n`;
-        }
-    }
-
-    let commentBody;
-
-    if (validationSuccess) {
-        commentBody = `# ✅ Validation Passed
-
-## 📦 Updated Apps/Components:
-
-${appDetailsSection}`;
-    } else {
-        commentBody = `# ❌ Validation Failed
-
-## 📦 Apps/Components Being Updated:
-
-${appDetailsSection}
-## Summary of Issues:
-
-${summary}
-
-## Please address the above issues and push new commits to this pull request for re-validation.
-
-Please check the documentation for guidance on resolving validation errors [here](https://github.com/BruceDevices/App-Store-Data/blob/main/README.md#-common-validation-errors).`;
-    }
-
-    try {
-        // Find and update previous validation comments
-        const commentsResponse = await githubApiCall(`https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/comments`);
-
-        if (commentsResponse.ok) {
-            const comments = await commentsResponse.json();
-
-            // Find previous validation comments (those starting with validation headers)
-            // but exclude ones that are already superseded
-            const previousValidationComments = comments.filter(comment =>
-                (comment.body.includes('# ✅ Validation Passed') ||
-                    comment.body.includes('# ❌ Validation Failed')) &&
-                !comment.body.includes('🔄 Superseded by new commit')
-            );
-
-            // Update previous comments to show they're superseded
-            for (const comment of previousValidationComments) {
-                const supersededBody = `<details>
-<summary>🔄 Superseded by new commit</summary>
-
-${comment.body}
-
-</details>`;
-
-                await githubApiCall(`https://api.github.com/repos/${owner}/${repo}/issues/comments/${comment.id}`, {
-                    method: 'PATCH',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        body: supersededBody
-                    })
-                });
-            }
-        }
-
-        // Post new comment
-        const response = await githubApiCall(`https://api.github.com/repos/${owner}/${repo}/issues/${issueNumber}/comments`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                body: commentBody
-            })
-        });
-
-        if (response.ok) {
-            console.log('Successfully posted PR comment');
-        } else {
-            const errorText = await response.text();
-            console.error(`Failed to post PR comment: ${response.status} ${response.statusText}`);
-            console.error(errorText);
-        }
-    } catch (error) {
-        console.error('Error posting PR comment:', error);
-    }
-}
-
 // Main validation logic
 async function main() {
     // Get actual changed files from git
-    // For pull_request_target, we need to compare against the base branch
+    // Compare against the base branch
     const baseBranch = process.env.GITHUB_BASE_REF || 'main';
     const changedFiles = gitCommand(['diff', '--name-only', `origin/${baseBranch}...HEAD`]) || 
                         gitCommand(['diff', '--name-only', `${baseBranch}...HEAD`]) ||
@@ -1127,11 +870,26 @@ async function main() {
         validationSuccess = true;
     }
 
-    // Manage PR labels based on validation results
-    await managePRLabels(!validationSuccess, hasMissingMetadata, hasInvalidMetadata, hasMissingLogo, validationSuccess, isExternalContribution);
-
-    // Post PR comment with the collected validation output and metadata info
-    await postPRComment(validationSuccess, individualAppDetails, summary, allMetadataInfo);
+    // This script runs on untrusted PR code with a read-only token, so it cannot
+    // label or comment. Write results to a file; apply-pr-results.js (run from the
+    // default branch via workflow_run) applies them.
+    const resultsFile = process.env.RESULTS_FILE;
+    if (resultsFile) {
+        const results = {
+            validationSuccess,
+            hasMissingMetadata,
+            hasInvalidMetadata,
+            hasMissingLogo,
+            isExternalContribution,
+            summary,
+            individualAppDetails: individualAppDetails.map(d => ({
+                metadataInfo: d.metadataInfo,
+                validationOutput: d.validationOutput
+            }))
+        };
+        fs.writeFileSync(resultsFile, JSON.stringify(results));
+        console.log(`Wrote validation results to ${resultsFile}`);
+    }
 
     // Exit with appropriate code
     if (!validationSuccess) {

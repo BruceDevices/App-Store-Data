@@ -1,84 +1,57 @@
 name: Validate Pull Request
 
+# Runs on untrusted PR code with a read-only token (no pull_request_target).
+# Labels and comments are applied by apply-validation-results.yml (workflow_run).
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, labeled]
 
 permissions:
   contents: read
-  pull-requests: write
-  issues: write
 
 jobs:
   validate-metadata:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - name: Debug PR information
-      env:
-        HEAD_REF: ${{ github.head_ref }}
-        HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-      run: |
-        echo "Event: ${{ github.event_name }}"
-        echo "Action: ${{ github.event.action }}"
-        echo "PR number: ${{ github.event.number }}"
-        echo "Base ref: ${{ github.base_ref }}"
-        echo "Head ref: $HEAD_REF"
-        echo "Head SHA: ${{ github.event.pull_request.head.sha }}"
-        echo "Head repo: $HEAD_REPO"
-        echo "Base repo: ${{ github.repository }}"
-
-    - name: Remove validation label if present
-      if: github.event.action == 'labeled' && github.event.label.name == 'run validation'
-      uses: actions/github-script@v9
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        script: |
-          github.rest.issues.removeLabel({
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            issue_number: context.issue.number,
-            name: 'run validation'
-          })
-
-    - name: Checkout base branch to get latest validation script
+    - name: Checkout PR merge commit
       uses: actions/checkout@v7
       with:
-        ref: ${{ github.base_ref }}
         fetch-depth: 0
-        path: base-repo
-
-    - name: Checkout PR code
-      uses: actions/checkout@v7
-      with:
-        ref: ${{ github.event.pull_request.head.sha }}
-        fetch-depth: 0
-        path: pr-repo
-        allow-unsafe-pr-checkout: true
-
-    - name: Copy validation script from base branch
-      run: |
-        mkdir -p pr-repo/.github/scripts/
-        cp base-repo/.github/scripts/validate-pull-request.js pr-repo/.github/scripts/
 
     - name: Setup Node.js
       uses: actions/setup-node@v7
       with:
         node-version: '24'
-        
-    - name: Change to PR directory and validate
-      working-directory: pr-repo
+
+    - name: Validate
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GITHUB_REPOSITORY: ${{ github.repository }}
         GITHUB_EVENT_NAME: ${{ github.event_name }}
         GITHUB_EVENT_PATH: ${{ github.event_path }}
         GITHUB_BASE_REF: ${{ github.base_ref }}
-        PR_NUMBER: ${{ github.event.number }}
+        RESULTS_FILE: ${{ runner.temp }}/pr-results/results.json
       run: |
-        # Get changed files using git in the PR directory
-        CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD 2>/dev/null || git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "")
-        echo "Changed files: $CHANGED_FILES"
-        
-        # Run the validation script
-        node .github/scripts/validate-pull-request.js $CHANGED_FILES
+        mkdir -p "$RUNNER_TEMP/pr-results"
+        node .github/scripts/validate-pull-request.js
+
+    - name: Record event info
+      if: always()
+      env:
+        ACTION: ${{ github.event.action }}
+        LABEL: ${{ github.event.label.name }}
+      run: |
+        mkdir -p "$RUNNER_TEMP/pr-results"
+        if [ "$ACTION" = "labeled" ] && [ "$LABEL" = "run validation" ]; then
+          echo true > "$RUNNER_TEMP/pr-results/remove-run-validation"
+        fi
+
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: pr-validation-results
+        path: ${{ runner.temp }}/pr-results/
+        if-no-files-found: ignore
+        retention-days: 1
