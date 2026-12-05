@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   validate-metadata:
+    # For "labeled", only the "run validation" label triggers a run.
+    if: github.event.action != 'labeled' || github.event.label.name == 'run validation'
     runs-on: ubuntu-latest
 
     steps:
