@@ -27,7 +27,7 @@ on:
       stale_days:
         description: 'Flag repositories with no push for this many days (0 = off)'
         required: false
-        default: '365'
+        default: '0'
         type: string
 
 permissions:
