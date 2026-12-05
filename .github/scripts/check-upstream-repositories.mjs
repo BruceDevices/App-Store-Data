@@ -85,7 +85,7 @@ async function main() {
     const rel = file.split(path.sep).join('/');
     try {
       const m = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (m.owner && m.repo) entries.push({ file: rel, owner: m.owner, repo: m.repo, commit: m.commit, name: m.name });
+      if (m.owner && m.repo) entries.push({ file: rel, owner: m.owner, repo: m.repo, commit: m.commit, name: m.name, category: m.category, version: m.version });
       else unreadable.push(`${rel}: missing owner/repo`);
     } catch (error) {
       unreadable.push(`${rel}: ${error.message}`);
@@ -126,7 +126,7 @@ async function main() {
   const errors = [];
   const cutoff = staleDays > 0 ? Date.now() - staleDays * 86400000 : null;
 
-  const filesFor = key => entries.filter(e => `${e.owner}/${e.repo}` === key).map(e => e.file);
+  const filesFor = key => entries.filter(e => `${e.owner}/${e.repo}` === key);
 
   for (const key of repoKeys) {
     const info = repoInfo.get(key);
@@ -151,7 +151,7 @@ async function main() {
   for (const key of commitKeys) {
     const info = commitInfo.get(key);
     const [repo, sha] = key.split('@');
-    const files = entries.filter(e => `${e.owner}/${e.repo}` === repo && e.commit === sha).map(e => e.file);
+    const files = entries.filter(e => `${e.owner}/${e.repo}` === repo && e.commit === sha);
     if (info.status === 'missing') {
       findings.push({ severity: 'high', kind: 'Commit missing', repo, detail: `commit ${sha.slice(0, 10)} not found (history rewritten or removed)`, files });
     } else if (info.status === 'error') {
@@ -186,14 +186,21 @@ async function main() {
   }
 }
 
+function appCell(e) {
+  const info = [e.category, e.version && `v${e.version}`].filter(Boolean).join(', ');
+  const name = e.name ? `**${String(e.name).replace(/[|\r\n]/g, ' ')}**${info ? ` (${info})` : ''} ` : '';
+  const base = `https://github.com/${storeRepo || 'BruceDevices/App-Store-Data'}/blob/main`;
+  return `${name}[\`${e.file.replace(/^repositories\//, '')}\`](${base}/${encodeURI(e.file)})`;
+}
+
 function buildReport(findings, errors, unreadable, repoCount, fileCount) {
-  const lines = [`# ${ISSUE_TITLE}`, '', `Checked ${repoCount} repositories across ${fileCount} metadata files. Staleness threshold: ${staleDays || 'off'} days.`, ''];
+  const lines = [`# ${ISSUE_TITLE}`, '', `Checked ${repoCount} repositories across ${fileCount} metadata files. Inactivity check: ${staleDays ? `repos with no push in ${staleDays} days are flagged` : 'off'}.`, ''];
   if (!findings.length) {
-    lines.push('✅ No problems found.');
+    lines.push(errors.length ? 'No problems found in the lookups that succeeded.' : '✅ No problems found.');
   } else {
-    lines.push(`Found ${findings.length} issue(s):`, '', '| Severity | Problem | Repository | Details | Metadata files |', '|---|---|---|---|---|');
+    lines.push(`Found ${findings.length} issue(s):`, '', '| Severity | Problem | Repository | Details | Apps |', '|---|---|---|---|---|');
     for (const f of findings) {
-      lines.push(`| ${f.severity} | ${f.kind} | [${f.repo}](https://github.com/${f.repo}) | ${f.detail} | ${f.files.map(x => `\`${x}\``).join('<br>')} |`);
+      lines.push(`| ${f.severity} | ${f.kind} | [${f.repo}](https://github.com/${f.repo}) | ${f.detail} | ${f.files.map(appCell).join('<br>')} |`);
     }
   }
   if (unreadable.length) lines.push('', '## Unreadable metadata', ...unreadable.map(u => `- \`${u}\``));
@@ -341,6 +348,8 @@ async function openPullRequests(entries, repoInfo) {
       });
       if (!response.ok) {
         console.error(`- failed to open PR for ${label}: ${response.status} ${await response.text()}`);
+        // Remove the pushed branch so the next run retries instead of skipping it.
+        try { git(['push', '-q', 'origin', '--delete', action.branch]); } catch { /* best effort */ }
         process.exitCode = 1;
       } else {
         console.log(`- opened PR #${(await response.json()).number}: ${label}`);
