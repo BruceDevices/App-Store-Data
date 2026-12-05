@@ -22,7 +22,7 @@ const dryRun = process.env.DRY_RUN === 'true';
 const staleDays = Number.parseInt(process.env.STALE_DAYS ?? '365', 10) || 0;
 const createPrs = process.env.CREATE_PRS === 'true';
 const maxPrs = Number.parseInt(process.env.MAX_PRS ?? '10', 10) || 10;
-const ISSUE_TITLE = 'Stale or removed repositories report';
+const ISSUE_TITLE = 'Upstream repositories report';
 const CONCURRENCY = 5;
 
 async function api(url, options = {}) {
@@ -30,7 +30,7 @@ async function api(url, options = {}) {
     ...options,
     headers: {
       Accept: 'application/vnd.github+json',
-      'User-Agent': 'App-Store-Data-Stale-Check/1.0',
+      'User-Agent': 'App-Store-Data-Upstream-Check/1.0',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
@@ -252,10 +252,10 @@ function planActions(entries, repoInfo) {
     const dir = path.posix.dirname(e.file);
     const appName = path.posix.basename(dir);
     if (info?.status === 'missing') {
-      actions.push({ type: 'remove', entry: e, dir, branch: `stale-repos/remove-${slug(`${key}-${appName}`)}` });
+      actions.push({ type: 'remove', entry: e, dir, branch: `upstream-repos/remove-${slug(`${key}-${appName}`)}` });
     } else if (info?.status === 'ok' && info.data.full_name.toLowerCase() !== key.toLowerCase()) {
       const [newOwner, newRepo] = info.data.full_name.split('/');
-      actions.push({ type: 'rename', entry: e, dir, newOwner, newRepo, newDir: `repositories/${newOwner}/${newRepo}/${appName}`, branch: `stale-repos/move-${slug(`${key}-${appName}`)}` });
+      actions.push({ type: 'rename', entry: e, dir, newOwner, newRepo, newDir: `repositories/${newOwner}/${newRepo}/${appName}`, branch: `upstream-repos/move-${slug(`${key}-${appName}`)}` });
     }
   }
   return actions;
@@ -320,7 +320,7 @@ async function openPullRequests(entries, repoInfo) {
         const ownerNote = ownerResponse.status === 404 ? 'The owner account no longer exists either.' : 'The owner account still exists, so the repository was deleted, made private, or renamed without a redirect.';
         git(['rm', '-r', '-q', '--', action.dir]);
         title = `Remove ${e.name || path.posix.basename(action.dir)}: repository no longer available`;
-        body = `Automated by the **Check Stale Repositories** workflow.\n\n[${e.owner}/${e.repo}](${repoLink}) returned 404 on two checks. ${ownerNote}\n\nThis PR removes \`${action.dir}\`.\n\n**Please verify the repository is really gone before merging.** If it was only made private or moved, close this PR and update \`${e.file}\` instead.`;
+        body = `Automated by the **Check Upstream Repositories** workflow.\n\n[${e.owner}/${e.repo}](${repoLink}) returned 404 on two checks. ${ownerNote}\n\nThis PR removes \`${action.dir}\`.\n\n**Please verify the repository is really gone before merging.** If it was only made private or moved, close this PR and update \`${e.file}\` instead.`;
       } else {
         const fromText = fs.readFileSync(e.file, 'utf8');
         fs.mkdirSync(path.posix.dirname(action.newDir), { recursive: true });
@@ -329,7 +329,7 @@ async function openPullRequests(entries, repoInfo) {
         fs.writeFileSync(newMeta, rewriteMetadata(fromText, action.newOwner, action.newRepo));
         git(['add', '--', newMeta]);
         title = `Update ${e.name || path.posix.basename(action.dir)}: repository moved to ${action.newOwner}/${action.newRepo}`;
-        body = `Automated by the **Check Stale Repositories** workflow.\n\n[${e.owner}/${e.repo}](${repoLink}) now resolves to [${action.newOwner}/${action.newRepo}](https://github.com/${action.newOwner}/${action.newRepo}).\n\nThis PR moves \`${action.dir}\` to \`${action.newDir}\` and updates \`owner\` / \`repo\` in \`metadata.json\`. The pinned commit is unchanged.\n\nValidation does not run automatically on bot-created PRs unless a PAT is configured; add the \`run validation\` label to run it.`;
+        body = `Automated by the **Check Upstream Repositories** workflow.\n\n[${e.owner}/${e.repo}](${repoLink}) now resolves to [${action.newOwner}/${action.newRepo}](https://github.com/${action.newOwner}/${action.newRepo}).\n\nThis PR moves \`${action.dir}\` to \`${action.newDir}\` and updates \`owner\` / \`repo\` in \`metadata.json\`. The pinned commit is unchanged.\n\nValidation does not run automatically on bot-created PRs unless a PAT is configured; add the \`run validation\` label to run it.`;
       }
 
       git(['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q', '-m', title]);

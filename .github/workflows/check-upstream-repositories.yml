@@ -1,4 +1,4 @@
-name: Check Stale Repositories
+name: Check Upstream Repositories
 
 # Finds GitHub repositories referenced in metadata.json files that were removed,
 # moved, archived, disabled, have a missing commit, or have gone inactive.
@@ -36,7 +36,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: check-stale-repositories
+  group: check-upstream-repositories
   cancel-in-progress: false
 
 jobs:
@@ -66,4 +66,4 @@ jobs:
         CREATE_PRS: ${{ github.event_name != 'workflow_dispatch' || inputs.create_prs }}
         MAX_PRS: ${{ inputs.max_prs || '10' }}
         STALE_DAYS: ${{ inputs.stale_days || '365' }}
-      run: node .github/scripts/check-stale-repositories.mjs
+      run: node .github/scripts/check-upstream-repositories.mjs
