@@ -1,6 +1,6 @@
 {
-  "generated": 1796445914,
-  "generatedISO": "2026-12-05T04:45:14.185Z",
+  "generated": 1796622804,
+  "generatedISO": "2026-12-07T05:53:24.253Z",
   "totalCategories": 8,
   "totalApps": 93,
   "categories": [
@@ -683,8 +683,8 @@
           "slug-name": "GIF-240x135px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "240x135",
@@ -711,7 +711,7 @@
             "WireTools.gif"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-240x135px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-240x135px/metadata.json"
         },
         {
@@ -719,8 +719,8 @@
           "slug-name": "GIF-320x170px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "320x170",
@@ -747,7 +747,7 @@
             "WireTools.gif"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-320x170px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-320x170px/metadata.json"
         },
         {
@@ -755,8 +755,8 @@
           "slug-name": "GIF-320x240px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "320x240",
@@ -783,7 +783,7 @@
             "WireTools.gif"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-320x240px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-320x240px/metadata.json"
         },
         {
@@ -791,8 +791,8 @@
           "slug-name": "GIF-480x222px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "480x222",
@@ -819,7 +819,7 @@
             "WireTools.gif"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-480x222px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-480x222px/metadata.json"
         },
         {
@@ -827,8 +827,8 @@
           "slug-name": "PNG-240x135px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "240x135",
@@ -855,7 +855,7 @@
             "WireTools.png"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px/metadata.json"
         },
         {
@@ -863,8 +863,8 @@
           "slug-name": "PNG-320x170px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "320x170",
@@ -891,7 +891,7 @@
             "WireTools.png"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-320x170px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-320x170px/metadata.json"
         },
         {
@@ -899,8 +899,8 @@
           "slug-name": "PNG-320x240px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "320x240",
@@ -927,7 +927,7 @@
             "WireTools.png"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-320x240px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-320x240px/metadata.json"
         },
         {
@@ -935,8 +935,8 @@
           "slug-name": "PNG-480x222px",
           "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
           "category": "Themes",
-          "version": "1.4.0",
-          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "version": "1.5.0",
+          "commit": "8c7819545ca13685b14017ff20c6995e865e3495",
           "owner": "emericklaw",
           "repo": "Bruce-Theme",
           "supported-screen-size": "480x222",
@@ -963,7 +963,7 @@
             "WireTools.png"
           ],
           "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-480x222px",
-          "lastUpdated": 1793577927,
+          "lastUpdated": 1796622787,
           "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-480x222px/metadata.json"
         },
         {
@@ -2429,7 +2429,7 @@
           "metadataPath": "repositories/BruceDevices/App-Store-Apps/Watch Dogs 320x170/metadata.json"
         }
       ],
-      "lastUpdated": 1796445850
+      "lastUpdated": 1796622787
     },
     {
       "name": "Tools",
