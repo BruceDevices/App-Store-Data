@@ -1,0 +1,15 @@
+{
+  "name": "Dust Intercept - Cardputer ADV",
+  "description": "Follow drifting dust with your sampler. Catch a falling grain low on the screen for a bonus.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["M5Stack Cardputer Adv"],
+  "files": [
+    {"source": "games/cardputer-adv/dust-intercept/dust-intercept-adv.bjs", "destination": "dust-intercept-adv.bjs"},
+    {"source": "LICENSE", "destination": "dust-intercept-adv-LICENSE.txt"}
+  ]
+}

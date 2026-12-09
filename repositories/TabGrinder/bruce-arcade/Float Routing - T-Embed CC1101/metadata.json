@@ -1,0 +1,15 @@
+{
+  "name": "Float Routing - T-Embed CC1101",
+  "description": "Push floats onto their moorings in six harbor puzzles. Leave room to get your tug back to the pier.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["Lilygo T-Embed CC1101", "Lilygo T-Embed CC1101 Plus"],
+  "files": [
+    {"source": "games/t-embed-cc1101/float-routing/float-routing-cc1101.bjs", "destination": "float-routing-cc1101.bjs"},
+    {"source": "LICENSE", "destination": "float-routing-cc1101-LICENSE.txt"}
+  ]
+}
