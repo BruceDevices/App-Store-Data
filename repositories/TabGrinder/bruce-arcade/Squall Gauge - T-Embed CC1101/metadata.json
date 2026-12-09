@@ -1,0 +1,15 @@
+{
+  "name": "Squall Gauge - T-Embed CC1101",
+  "description": "Take readings from a moving storm. Hit the passing kite to repair the baffles that shelter your gauge.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["Lilygo T-Embed CC1101", "Lilygo T-Embed CC1101 Plus"],
+  "files": [
+    {"source": "games/t-embed-cc1101/squall-gauge/squall-gauge-cc1101.bjs", "destination": "squall-gauge-cc1101.bjs"},
+    {"source": "LICENSE", "destination": "squall-gauge-cc1101-LICENSE.txt"}
+  ]
+}

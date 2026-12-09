@@ -1,0 +1,15 @@
+{
+  "name": "Float Routing - Cardputer ADV",
+  "description": "Push floats onto their moorings in six harbor puzzles. Leave room to get your tug back to the pier.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["M5Stack Cardputer Adv"],
+  "files": [
+    {"source": "games/cardputer-adv/float-routing/float-routing-adv.bjs", "destination": "float-routing-adv.bjs"},
+    {"source": "LICENSE", "destination": "float-routing-adv-LICENSE.txt"}
+  ]
+}

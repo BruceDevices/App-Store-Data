@@ -1,0 +1,15 @@
+{
+  "name": "Mast Ascent - Cardputer ADV",
+  "description": "Ride the tracks and hop over surges. Tune all three service arms, then head for the roof.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["M5Stack Cardputer Adv"],
+  "files": [
+    {"source": "games/cardputer-adv/mast-ascent/mast-ascent-adv.bjs", "destination": "mast-ascent-adv.bjs"},
+    {"source": "LICENSE", "destination": "mast-ascent-adv-LICENSE.txt"}
+  ]
+}
