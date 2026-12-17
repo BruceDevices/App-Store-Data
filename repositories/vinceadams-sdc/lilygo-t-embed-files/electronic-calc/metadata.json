@@ -1,0 +1,16 @@
+{
+  "name": "Electronics Calculator",
+  "description": "App to calculate Voltage, Amp's, Resistance and Power (Watts) of circuits, plus a resistor colour decoder",
+  "category": "Tools",
+  "version": "1.0.0",
+  "commit": "840e9009035abc10b4fbe3e534655fb39da8b0cd",
+  "owner": "vinceadams-sdc",
+  "repo": "lilygo-t-embed-files",
+  "path": "electronic-calculator",
+  "supported-devices": [
+    "Lilygo T-Embed"
+  ],
+  "files": [
+    { "source": "electronic-calc.js", "destination": "Electronics Calculator.js" }
+  ]
+}
