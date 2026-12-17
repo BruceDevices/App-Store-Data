@@ -1,10 +1,10 @@
 # Electronics Calculator for Bruce JS Interpreter
 
-This guide covers `electrical_calc-pro-ext-2.js`, an electronics calculator for Bruce firmware's JavaScript Interpreter, including the Ohm's Law menu and the 4-/5-band resistor decoder.
+This guide covers `electrical-calc.js`, an electronics calculator for Bruce firmware's JavaScript Interpreter, including the Ohm's Law menu and the 4-/5-band resistor decoder.
 
 ## Installation
 
-1. Copy `electrical_calc-pro-ext-2.js` to the Bruce device, for example into `/BruceJS/` on the SD card, or upload it using Bruce's WebUI.
+1. Copy `electrical-calc.js` to the Bruce device, for example into `/BruceJS/` on the SD card, or upload it using Bruce's WebUI.
 2. Open **Others > JS Interpreter** and run the script.
 3. Use the rotary dial and center button to navigate. The Back button returns to the previous menu or exits the app.
 
