@@ -5,12 +5,12 @@
   "version": "1.0.0",
   "commit": "c47186b77f64cea4fd775ca4b8108430885de39d",
   "owner": "vinceadams-sdc",
-  "repo": "t-embed-js-files",
-  "path": "t-embed-js-files/electronic-calculator",
+  "repo": "lilygo-t-embed-files",
+  "path": "electronic-calculator",
   "supported-devices": [
     "Lilygo T-Embed"
   ],
   "files": [
-    { "source": "electronic-calc.js", "destination": "electronic-calc.js" }
+    { "source": "electronic-calc.js", "destination": "Electronic Calc.js" }
   ]
 }
