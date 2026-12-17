@@ -1,0 +1,23 @@
+{
+  "name": "Pocket Buffer",
+  "description": "An offline text editor for the Cardputer ADV with search, line editing, and microSD file access.",
+  "category": "Utilities",
+  "version": "1.0.0",
+  "commit": "ebd5a7efaa80d8aa1c2ac2b9f96d42baf20927ef",
+  "owner": "TabGrinder",
+  "repo": "pocket-buffer",
+  "path": "/",
+  "supported-devices": [
+    "M5Stack Cardputer Adv"
+  ],
+  "files": [
+    {
+      "source": "app/nano.bjs",
+      "destination": "nano.bjs"
+    },
+    {
+      "source": "LICENSE",
+      "destination": "pocket-buffer-LICENSE.txt"
+    }
+  ]
+}
