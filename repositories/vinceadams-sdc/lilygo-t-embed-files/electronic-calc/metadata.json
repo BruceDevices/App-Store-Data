@@ -3,7 +3,7 @@
   "description": "App to calculate Voltage, Amp's, Resistance and Power (Watts) of circuits, plus a resistor colour decoder",
   "category": "Tools",
   "version": "1.0.0",
-  "commit": "c47186b77f64cea4fd775ca4b8108430885de39d",
+  "commit": "840e9009035abc10b4fbe3e534655fb39da8b0cd",
   "owner": "vinceadams-sdc",
   "repo": "lilygo-t-embed-files",
   "path": "electronic-calculator",
