@@ -1,9 +1,9 @@
 {
   "name": "Halo",
-  "description": "A Halo fan theme for the T-Embed CC1101 Plus, with 16 illustrated menu scenes featuring ringworld vistas and Forerunner installations.",
+  "description": "A Halo fan theme for the T-Embed CC1101 Plus, with 17 illustrated menu scenes featuring ringworld vistas and Forerunner installations.",
   "category": "Themes",
-  "version": "1.0.0",
-  "commit": "7c53bd546660dae3e479dbf7bcd710730929061c",
+  "version": "1.0.1",
+  "commit": "c6a1001a24dd875ccb82d4288f68b79c8e40a947",
   "owner": "TabGrinder",
   "repo": "bruce-firmware-themes",
   "path": "/LILYGO T-Embed CC1101 Plus themes/Themes/02_halo/",
@@ -22,6 +22,7 @@
     "menu/files.png",
     "menu/interpreter.png",
     "menu/clock.png",
+    "menu/connect.png",
     "menu/others.png",
     "menu/wire_tools.png",
     "menu/config.png"

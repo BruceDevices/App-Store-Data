@@ -1,9 +1,9 @@
 {
   "name": "Mortal Kombat",
-  "description": "A Mortal Kombat fan theme for the Cardputer ADV, with 16 illustrated menu scenes featuring dragon temples and firelit courtyards.",
+  "description": "A Mortal Kombat fan theme for the Cardputer ADV, with 17 illustrated menu scenes featuring dragon temples and firelit courtyards.",
   "category": "Themes",
-  "version": "1.0.0",
-  "commit": "7c53bd546660dae3e479dbf7bcd710730929061c",
+  "version": "1.0.1",
+  "commit": "c6a1001a24dd875ccb82d4288f68b79c8e40a947",
   "owner": "TabGrinder",
   "repo": "bruce-firmware-themes",
   "path": "/M5Stack Cardputer ADV themes/Themes/11_mortal_kombat/",
@@ -22,6 +22,7 @@
     "menu/files.jpg",
     "menu/interpreter.jpg",
     "menu/clock.jpg",
+    "menu/connect.jpg",
     "menu/others.jpg",
     "menu/wire.jpg",
     "menu/config.jpg"
