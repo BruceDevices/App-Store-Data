@@ -1,6 +1,6 @@
 {
   "category": "Tools",
-  "count": 5,
+  "count": 6,
   "apps": [
     {
       "name": "App Store",
@@ -32,6 +32,22 @@
       "d": "An app to create and display EAN-13 barcodes.",
       "v": "1.0.0",
       "s": "jackmcbrezel/bruce-ean-generator/bruce-ean-generator"
+    },
+    {
+      "name": "Electronics Calculator",
+      "description": "App to calculate Voltage, Amp's, Resistance and Power (Watts) of circuits, plus a resistor colour decoder",
+      "version": "1.0.0",
+      "supported-devices": [
+        "Lilygo T-Embed"
+      ],
+      "slug": "vinceadams-sdc/lilygo-t-embed-files/electronic-calc",
+      "n": "Electronics Calculator",
+      "d": "App to calculate Voltage, Amp's, Resistance and Power (Watts) of circuits, plus a resistor colour decoder",
+      "v": "1.0.0",
+      "s": "vinceadams-sdc/lilygo-t-embed-files/electronic-calc",
+      "sd": [
+        "Lilygo T-Embed"
+      ]
     },
     {
       "name": "Key Decoding",
