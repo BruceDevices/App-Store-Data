@@ -1,0 +1,15 @@
+{
+  "name": "Relay Intercept - Cardputer ADV",
+  "description": "Fire pulses at two moving circuit racks. Switch racks between hits to build your score.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["M5Stack Cardputer Adv"],
+  "files": [
+    {"source": "games/cardputer-adv/relay-intercept/relay-intercept-adv.bjs", "destination": "relay-intercept-adv.bjs"},
+    {"source": "LICENSE", "destination": "relay-intercept-adv-LICENSE.txt"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Core Packing - T-Embed CC1101",
+  "description": "Turn falling mineral pairs to match four of a color. Each half settles on its own, setting up chain reactions.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["Lilygo T-Embed CC1101", "Lilygo T-Embed CC1101 Plus"],
+  "files": [
+    {"source": "games/t-embed-cc1101/core-packing/core-packing-cc1101.bjs", "destination": "core-packing-cc1101.bjs"},
+    {"source": "LICENSE", "destination": "core-packing-cc1101-LICENSE.txt"}
+  ]
+}

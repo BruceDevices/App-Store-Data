@@ -1,0 +1,15 @@
+{
+  "name": "Core Packing - Cardputer ADV",
+  "description": "Turn falling mineral pairs to match four of a color. Each half settles on its own, setting up chain reactions.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["M5Stack Cardputer Adv"],
+  "files": [
+    {"source": "games/cardputer-adv/core-packing/core-packing-adv.bjs", "destination": "core-packing-adv.bjs"},
+    {"source": "LICENSE", "destination": "core-packing-adv-LICENSE.txt"}
+  ]
+}

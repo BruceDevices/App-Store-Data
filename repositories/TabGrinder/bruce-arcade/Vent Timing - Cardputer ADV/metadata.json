@@ -1,0 +1,15 @@
+{
+  "name": "Vent Timing - Cardputer ADV",
+  "description": "Set timed valves to clear the fans. Look under the clogged filters for your way out.",
+  "category": "Games",
+  "version": "1.0.0",
+  "commit": "15f14dd0dcab3301de92b70ff9ef201ac87d72d6",
+  "owner": "TabGrinder",
+  "repo": "bruce-arcade",
+  "path": "/",
+  "supported-devices": ["M5Stack Cardputer Adv"],
+  "files": [
+    {"source": "games/cardputer-adv/vent-timing/vent-timing-adv.bjs", "destination": "vent-timing-adv.bjs"},
+    {"source": "LICENSE", "destination": "vent-timing-adv-LICENSE.txt"}
+  ]
+}
