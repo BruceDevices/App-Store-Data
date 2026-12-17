@@ -1,6 +1,6 @@
 {
   "totalCategories": 8,
-  "totalApps": 93,
+  "totalApps": 94,
   "categories": [
     {
       "name": "Audio",
@@ -35,8 +35,8 @@
     {
       "name": "Tools",
       "slug": "tools",
-      "count": 5,
-      "lastUpdated": 1794653850
+      "count": 6,
+      "lastUpdated": 1797516860
     },
     {
       "name": "Utilities",
