@@ -1,0 +1,32 @@
+{
+  "name": "Schnee",
+  "description": "Snow theme with animated snowfall behind every menu icon and a snow edition boot animation.",
+  "category": "Themes",
+  "version": "1.0.0",
+  "commit": "3773de8dcb1b781b27ceadc592e8d861070ff7f8",
+  "owner": "HDMI1online",
+  "repo": "bruce-themes",
+  "path": "/Schnee/",
+  "files": [
+    "Schnee.json",
+    "ble.gif",
+    "boot.gif",
+    "clock.gif",
+    "config.gif",
+    "connect.gif",
+    "ethernet.gif",
+    "files.gif",
+    "fm.gif",
+    "gps.gif",
+    "interpreter.gif",
+    "ir.gif",
+    "lora.gif",
+    "nrf.gif",
+    "others.gif",
+    "rf.gif",
+    "rfid.gif",
+    "wifi.gif",
+    "wire.gif"
+  ],
+  "supported-screen-size": "320x170"
+}
