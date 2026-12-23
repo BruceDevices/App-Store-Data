@@ -1,0 +1,11 @@
+{
+  "name": "Universal OK",
+  "description": "Sends the OK/Enter button of 61 projector and 102 TV remotes, most common brands first, e.g. to confirm a screen mirroring prompt without the remote.",
+  "category": "Infrared",
+  "version": "1.0.0",
+  "commit": "43391da5301275b82ce6e4a3c60ba3612f8d4ba3",
+  "owner": "HDMI1online",
+  "repo": "projector_ok",
+  "path": "/universal_ok_bruce/",
+  "files": ["universal_ok.js"]
+}
